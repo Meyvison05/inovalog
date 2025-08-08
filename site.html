@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INOVALOG - Seu Distribuidor de Bebidas</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Estilo customizado para aplicar a fonte Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Efeito de fundo gradiente para a seção de herói */
+        .hero-bg {
+            background-image: linear-gradient(rgba(10, 20, 40, 0.7), rgba(10, 20, 40, 0.9)), url('https://i.postimg.cc/j2bmmkfB/Chat-GPT-Image-8-de-ago-de-2025-14-14-00.png');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Animação de fade-in */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Fundo para a seção de carreiras */
+        .carreiras-bg {
+            background-image: linear-gradient(rgba(10, 20, 40, 0.85), rgba(10, 20, 40, 0.85)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efeito Parallax */
+        }
+        /* Estilos para o Modal */
+        .modal-overlay {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- ===== HEADER ===== -->
+    <header id="header" class="bg-white/80 backdrop-blur-md shadow-sm fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#">
+                <img src="https://i.postimg.cc/yxnmQXDK/LOGO-PRETA.png" alt="INOVALOG Logo" class="h-12 w-auto">
+            </a>
+            
+            <div class="hidden md:flex items-center gap-6">
+                <!-- Navegação Desktop -->
+                <nav class="flex items-center space-x-8">
+                    <a href="#inicio" class="text-gray-600 hover:text-blue-600 transition-colors duration-300">Início</a>
+                    <a href="#produtos" class="text-gray-600 hover:text-blue-600 transition-colors duration-300">Produtos</a>
+                </nav>
+                <!-- Botão Parceiro BEES Desktop -->
+                <a href="https://mybees.com.br/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-yellow-400 text-gray-900 font-semibold px-4 py-2 rounded-lg hover:bg-yellow-500 transition-all duration-300 shadow">
+                    <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M5.8 309.7C2 292.7 0 275.5 0 258.3 0 135 99.8 35 223.1 35c16.6 0 33.3 2 49.3 5.5C149 87.5 51.9 186 5.8 309.7zm392.9-189.2C385 103 369 87.8 350.9 75.2c-149.6 44.3-266.3 162.1-309.7 312 12.5 18.1 28 35.6 45.2 49 43.1-151.3 161.2-271.7 312.3-315.7zm15.8 252.7c15.2-25.1 25.4-53.7 29.5-82.8-79.4 42.9-145 110.6-187.6 190.3 30-4.4 58.9-15.3 84.6-31.3 35 13.1 70.9 24.3 107 33.6-9.3-36.5-20.4-74.5-33.5-109.8zm29.7-145.5c-2.6-19.5-7.9-38.7-15.8-56.8C290.5 216.7 182 327.5 137.1 466c18.1 7.6 37 12.5 56.6 15.2C240 367.1 330.5 274.4 444.2 227.7z"></path></svg>
+                    <span>Parceiro BEES</span>
+                </a>
+            </div>
+            
+            <!-- Botão Menu Mobile -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <a href="#inicio" class="block py-3 px-6 text-gray-600 hover:bg-gray-100 hover:text-blue-600">Início</a>
+            <a href="#produtos" class="block py-3 px-6 text-gray-600 hover:bg-gray-100 hover:text-blue-600">Produtos</a>
+            <div class="p-4 border-t border-gray-200">
+                <a href="https://mybees.com.br/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-yellow-400 text-gray-900 font-semibold px-5 py-3 rounded-lg hover:bg-yellow-500 transition-all duration-300 shadow-md">
+                    <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M5.8 309.7C2 292.7 0 275.5 0 258.3 0 135 99.8 35 223.1 35c16.6 0 33.3 2 49.3 5.5C149 87.5 51.9 186 5.8 309.7zm392.9-189.2C385 103 369 87.8 350.9 75.2c-149.6 44.3-266.3 162.1-309.7 312 12.5 18.1 28 35.6 45.2 49 43.1-151.3 161.2-271.7 312.3-315.7zm15.8 252.7c15.2-25.1 25.4-53.7 29.5-82.8-79.4 42.9-145 110.6-187.6 190.3 30-4.4 58.9-15.3 84.6-31.3 35 13.1 70.9 24.3 107 33.6-9.3-36.5-20.4-74.5-33.5-109.8zm29.7-145.5c-2.6-19.5-7.9-38.7-15.8-56.8C290.5 216.7 182 327.5 137.1 466c18.1 7.6 37 12.5 56.6 15.2C240 367.1 330.5 274.4 444.2 227.7z"></path></svg>
+                    <span>Parceiro BEES</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== SEÇÃO HERÓI ===== -->
+        <section id="inicio" class="hero-bg text-white pt-32 pb-20 md:pt-48 md:pb-32 flex items-center justify-center">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4 fade-in">
+                    Seu distribuidor de bebidas de confiança
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8 fade-in" style="transition-delay: 200ms;">
+                    O portfólio Ambev com a agilidade que só a Inovalog tem!
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== SEÇÃO PRODUTOS ===== -->
+        <section id="produtos" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Nossos Produtos</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">Oferecemos o portfólio completo da Ambev para todos os gostos e ocasiões.</p>
+                </div>
+
+                <!-- Categoria Cervejas -->
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-8 border-b-2 border-blue-200 pb-2">Cervejas</h3>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3 product-grid">
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="antarctica-original"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/0rM82BtZ/original.webp" alt="Cerveja Antarctica Original" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Antarctica Original</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="bohemia"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/Xr0NPkkL/bohemia.webp" alt="Cerveja Bohemia" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Bohemia</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="stella-artois"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/5QLd5DTV/stella.webp" alt="Cerveja Stella Artois" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Stella Artois</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="becks"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/sQ8s4Y2p/beck-s.webp" alt="Cerveja Beck's" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Beck’s</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="budweiser"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/G4J3nTMC/budwieser.webp" alt="Cerveja Budweiser" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Budweiser</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="corona-extra"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/JDtRX6Rr/corona-extra.webp" alt="Cerveja Corona Extra" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Corona Extra</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="spaten"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/ykCz6Y3Y/spaten.webp" alt="Cerveja Spaten" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Spaten</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="skol"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/gXfbZGMs/skol.webp" alt="Cerveja Skol" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Skol</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="brahma"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/t1BXYQQv/brahma.webp" alt="Cerveja Brahma" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Brahma</h4></div>
+                    </div>
+                </div>
+
+                <!-- Categoria Refrigerantes e Águas -->
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-8 border-b-2 border-blue-200 pb-2">Refrigerantes e Águas</h3>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3 product-grid">
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="guarana-antarctica"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/xkfffj7b/guaran.webp" alt="Refrigerante Guaraná Antarctica" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Guaraná Antarctica</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="sukita"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/7f1r58S1/sukita.webp" alt="Refrigerante Sukita" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Sukita</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="pepsi"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/fkGM3fps/pepsi.webp" alt="Refrigerante Pepsi" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Pepsi</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="soda-antarctica"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/5jCVMF0R/soda.webp" alt="Refrigerante Soda Antarctica" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Soda Antarctica</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="agua-viena"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/Rhzt5wXW/Captura-de-tela-2025-08-08-151008-removebg-preview.png" alt="Água Viena" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Água Viena</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="h2oh"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/wRmHf1tn/H2OH.webp" alt="Bebida H2OH!" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">H2OH!</h4></div>
+                    </div>
+                </div>
+
+                <!-- Categoria Energéticos -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-8 border-b-2 border-blue-200 pb-2">Energéticos</h3>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3 product-grid">
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="red-bull"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/qtvrfbhs/REDBULL.webp" alt="Red Bull Energy Drink" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Red Bull Energy Drink</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="red-bull-sugarfree"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/QFXG54q2/SUGARFREE.webp" alt="Red Bull Sugarfree" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Red Bull Sugarfree</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="red-bull-acai"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/75DD9YqQ/REDBULL-A-A.webp" alt="Red Bull Açaí" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Red Bull Açaí</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="red-bull-melancia"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/CRN0QT1M/REDBULL-MELANCIA.webp" alt="Red Bull Melancia" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Red Bull Melancia</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="red-bull-tropical"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/bGVhqxkK/REDBULL-TROPICAL.webp" alt="Red Bull Tropical" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Red Bull Tropical</h4></div>
+                        <div class="text-center fade-in group product-item cursor-pointer" data-product="red-bull-summer"><div class="bg-white p-2 rounded-xl flex items-center justify-center h-44 transition-all duration-300 group-hover:shadow-lg border"><img src="https://i.postimg.cc/k6VdG2yD/REDBULL-SUMMER.webp" alt="Red Bull Summer Edition" class="max-h-36 object-contain transition-transform duration-300 group-hover:scale-105"></div><h4 class="font-semibold text-gray-700 text-sm mt-2">Red Bull Summer Edition</h4></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== SEÇÃO TRABALHE CONOSCO (FINAL) ===== -->
+        <section id="carreiras" class="py-20 md:py-28 carreiras-bg text-white">
+            <div class="container mx-auto px-6 text-center">
+                <div class="max-w-3xl mx-auto bg-black/30 backdrop-blur-sm p-8 rounded-xl">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 fade-in">Trabalhe Conosco</h2>
+                    <p class="text-lg text-gray-200 mb-8 fade-in" style="transition-delay: 200ms;">
+                        Faça parte da nossa equipe! Estamos em busca de novos talentos para crescer conosco.
+                    </p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScS9BpBeYHFwSwf4RLkl4SD0K5UnTaWwpgAeu-to8PTOk9fYw/viewform" target="_blank" rel="noopener noreferrer" class="bg-yellow-400 text-gray-900 font-bold px-8 py-4 rounded-lg hover:bg-yellow-500 transition-all duration-300 shadow-lg transform hover:scale-105 inline-block fade-in" style="transition-delay: 400ms;">
+                        Inscreva-se Agora
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-blue-950 text-gray-300">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2024 INOVALOG. Todos os direitos reservados.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="https://www.instagram.com/inovalog.ambev/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ===== MODAL DE PRODUTOS ===== -->
+    <div id="product-modal" class="modal-overlay fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-[100] hidden opacity-0">
+        <div class="modal-content bg-white w-full max-w-2xl rounded-xl shadow-2xl transform scale-95 opacity-0 overflow-hidden">
+            <div class="p-4 sm:p-6 flex justify-end">
+                 <button id="close-modal-btn" class="text-gray-400 hover:text-gray-800 transition-colors">
+                    <i data-lucide="x" class="w-8 h-8"></i>
+                </button>
+            </div>
+            <div class="p-6 pt-0 text-center">
+                <img id="modal-product-image" src="" alt="Imagem do Produto" class="max-h-60 mx-auto mb-6">
+                <h3 id="modal-product-title" class="text-3xl font-bold text-gray-900 mb-4"></h3>
+                <p id="modal-product-description" class="text-gray-600 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Ativa os ícones do Lucide
+        lucide.createIcons();
+
+        // Lógica para o menu mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = mobileMenuButton.querySelector('i');
+
+        mobileMenuButton.addEventListener('click', () => {
+            const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+            mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+            mobileMenu.classList.toggle('hidden');
+            
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenuIcon.setAttribute('data-lucide', 'menu');
+            } else {
+                mobileMenuIcon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+        
+        // Lógica para animação de fade-in ao rolar a página
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -20px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach((entry, index) => {
+                if (entry.target.closest('.product-grid')) {
+                    entry.target.style.transitionDelay = `${index * 50}ms`;
+                }
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                } else {
+                    entry.target.classList.remove('visible');
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        // --- LÓGICA DO MODAL DE PRODUTOS ---
+        const productItems = document.querySelectorAll('.product-item');
+        const productModal = document.getElementById('product-modal');
+        const productModalContent = productModal.querySelector('.modal-content');
+        const closeProductModalBtn = productModal.querySelector('#close-modal-btn');
+        const modalImage = document.getElementById('modal-product-image');
+        const modalTitle = document.getElementById('modal-product-title');
+        const modalDescription = document.getElementById('modal-product-description');
+
+        const productData = {
+            'antarctica-original': { title: 'Antarctica Original', description: 'Uma cerveja Pilsen de cor clara, com aroma suave e sabor levemente amargo. É uma das cervejas mais tradicionais e populares do Brasil, perfeita para momentos de descontração.', image: 'https://i.postimg.cc/0rM82BtZ/original.webp' },
+            'bohemia': { title: 'Bohemia', description: 'A primeira cervejaria do Brasil. A Bohemia Pilsen é uma cerveja leve e refrescante, com aroma floral e malte delicado. Ideal para harmonizar com pratos leves.', image: 'https://i.postimg.cc/Xr0NPkkL/bohemia.webp' },
+            'stella-artois': { title: 'Stella Artois', description: 'Uma Belgian Lager com mais de 600 anos de tradição. Possui um amargor sofisticado e aroma floral, resultando em um sabor único e equilibrado. Perfeita para ocasiões especiais.', image: 'https://i.postimg.cc/5QLd5DTV/stella.webp' },
+            'becks': { title: 'Beck’s', description: 'Uma German Pilsner que segue a Lei da Pureza Alemã. É conhecida por seu sabor marcante, amargor intenso e aroma herbal. Uma cerveja para quem aprecia um paladar forte.', image: 'https://i.postimg.cc/sQ8s4Y2p/beck-s.webp' },
+            'budweiser': { title: 'Budweiser', description: 'Conhecida como "The King of Beers", é uma American Lager de sabor leve e refrescante, produzida com lascas de madeira de faia (beechwood) para um acabamento suave.', image: 'https://i.postimg.cc/G4J3nTMC/budwieser.webp' },
+            'corona-extra': { title: 'Corona Extra', description: 'Uma Pale Lager mexicana, famosa por ser servida com uma fatia de limão no gargalo. É extremamente refrescante, com notas cítricas e um sabor leve.', image: 'https://i.postimg.cc/JDtRX6Rr/corona-extra.webp' },
+            'spaten': { title: 'Spaten', description: 'Uma das primeiras puro malte do mundo, a Spaten é uma Munich Helles de sabor intenso, com um equilíbrio perfeito entre o malte e o lúpulo. Uma cerveja com história e qualidade.', image: 'https://i.postimg.cc/ykCz6Y3Y/spaten.webp' },
+            'skol': { title: 'Skol', description: 'A cerveja que "desce redondo". Uma Pilsen leve, refrescante e muito popular no Brasil, ideal para churrascos e encontros com amigos.', image: 'https://i.postimg.cc/gXfbZGMs/skol.webp' },
+            'brahma': { title: 'Brahma', description: 'Uma das cervejas mais icônicas do Brasil, a Brahma Chopp é famosa por sua cremosidade e sabor refrescante. Uma Pilsen que agrada a todos os paladares.', image: 'https://i.postimg.cc/t1BXYQQv/brahma.webp' },
+            'guarana-antarctica': { title: 'Guaraná Antarctica', description: 'O refrigerante com o sabor autêntico do guaraná da Amazônia. É uma bebida única, refrescante e energética, um clássico brasileiro.', image: 'https://i.postimg.cc/xkfffj7b/guaran.webp' },
+            'sukita': { title: 'Sukita', description: 'O refrigerante sabor laranja que marcou gerações. É conhecido por seu sabor doce, cítrico e divertido.', image: 'https://i.postimg.cc/7f1r58S1/sukita.webp' },
+            'pepsi': { title: 'Pepsi', description: 'Com seu sabor ousado e inconfundível, a Pepsi é um refrigerante de cola que desafia o comum, ideal para quem busca uma experiência de sabor intensa.', image: 'https://i.postimg.cc/fkGM3fps/pepsi.webp' },
+            'soda-antarctica': { title: 'Soda Antarctica', description: 'Um clássico refrigerante de limão, conhecido por sua leveza e refrescância. Perfeito para ser bebido puro ou em drinks.', image: 'https://i.postimg.cc/5jCVMF0R/soda.webp' },
+            'agua-viena': { title: 'Água Viena', description: 'Água mineral de alta qualidade, leve e pura, ideal para hidratação diária e para acompanhar qualquer momento do seu dia.', image: 'https://i.postimg.cc/Rhzt5wXW/Captura-de-tela-2025-08-08-151008-removebg-preview.png' },
+            'h2oh': { title: 'H2OH!', description: 'Uma bebida levemente gaseificada e com zero açúcar, nos sabores limão e limão e citrus. É a combinação perfeita de refrescância e sabor suave.', image: 'https://i.postimg.cc/wRmHf1tn/H2OH.webp' },
+            'red-bull': { title: 'Red Bull Energy Drink', description: 'O energético funcional que vitaliza corpo e mente. Famoso por sua combinação de ingredientes que melhoram a performance, concentração e velocidade de reação.', image: 'https://i.postimg.cc/qtvrfbhs/REDBULL.webp' },
+            'red-bull-sugarfree': { title: 'Red Bull Sugarfree', description: 'A mesma funcionalidade do Red Bull Energy Drink, mas sem açúcar. Ideal para quem busca energia com menos calorias.', image: 'https://i.postimg.cc/QFXG54q2/SUGARFREE.webp' },
+            'red-bull-acai': { title: 'Red Bull Açaí', description: 'A combinação do sabor exótico do açaí com a energia de Red Bull. Uma edição especial para um impulso de sabor e performance.', image: 'https://i.postimg.cc/75DD9YqQ/REDBULL-A-A.webp' },
+            'red-bull-melancia': { title: 'Red Bull Melancia', description: 'O sabor refrescante da melancia em uma edição especial de verão. Uma explosão de sabor para dar um up no seu dia.', image: 'https://i.postimg.cc/CRN0QT1M/REDBULL-MELANCIA.webp' },
+            'red-bull-tropical': { title: 'Red Bull Tropical', description: 'O sabor de frutas tropicais para uma experiência exótica e energética. A combinação perfeita para momentos de descontração.', image: 'https://i.postimg.cc/bGVhqxkK/REDBULL-TROPICAL.webp' },
+            'red-bull-summer': { title: 'Red Bull Summer Edition', description: 'Edições especiais com sabores sazonais, como a de maracujá, que trazem um toque refrescante e diferente para o seu verão.', image: 'https://i.postimg.cc/k6VdG2yD/REDBULL-SUMMER.webp' }
+        };
+
+        function openProductModal(productKey) {
+            const product = productData[productKey];
+            if (!product) return;
+
+            modalImage.src = product.image;
+            modalTitle.textContent = product.title;
+            modalDescription.textContent = product.description;
+
+            productModal.classList.remove('hidden');
+            setTimeout(() => {
+                productModal.classList.remove('opacity-0');
+                productModalContent.classList.remove('scale-95', 'opacity-0');
+            }, 10);
+        }
+
+        function closeProductModal() {
+            productModalContent.classList.add('scale-95', 'opacity-0');
+            productModal.classList.add('opacity-0');
+            setTimeout(() => {
+                productModal.classList.add('hidden');
+            }, 300);
+        }
+
+        productItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const productKey = item.dataset.product;
+                openProductModal(productKey);
+            });
+        });
+
+        closeProductModalBtn.addEventListener('click', closeProductModal);
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) {
+                closeProductModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
